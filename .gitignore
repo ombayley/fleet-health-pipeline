@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project ---
+# Data lives on disk only (keep the folder skeletons)
+data/raw/*
+data/lake/*
+!data/raw/.gitkeep
+!data/lake/.gitkeep
+
+# IDE
+.idea/

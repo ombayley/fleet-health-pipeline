@@ -1,0 +1,3 @@
+-- Question: Which devices are worst by invalid %, dropouts and drift?
+-- Approach: RANK() and PERCENTILE_CONT across per-device metrics.
+-- Finding:  TODO

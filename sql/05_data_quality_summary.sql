@@ -1,0 +1,3 @@
+-- Question: Why were rows rejected?
+-- Approach: Breakdown of invalid rows by invalid_reason.
+-- Finding:  TODO
