@@ -1,0 +1,19 @@
+[project]
+name = "fleet-health-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "ollybayley", email = "ollybayley1@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "kagglehub>=1.0.3",
+]
+
+[project.scripts]
+fleet-health-pipeline = "fleet_health_pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
