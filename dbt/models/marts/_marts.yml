@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: device_daily
+    description: One row per mote per day.
+    columns:
+      - name: moteid
+        data_tests: [not_null]
+      - name: reading_date
+        data_tests: [not_null]
+      - name: n_readings
+        data_tests: [not_null]
+
+  - name: device_lifetime
+    description: One row per mote; null fail columns mean the mote never failed.
+    columns:
+      - name: moteid
+        data_tests: [unique, not_null]
+      - name: first_reading_ts
+        data_tests: [not_null]
+
+  - name: quality_summary
+    description: Reading counts per invalid_reason ('valid' for clean rows).
+    columns:
+      - name: reason
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - valid
+                  - missing_value
+                  - temperature_out_of_range
+                  - humidity_out_of_range
+                  - voltage_out_of_range
+
+  - name: stats_at_fail
+    description: Each mote's readings at its first invalid reading.
+    columns:
+      - name: moteid
+        data_tests: [unique, not_null]
