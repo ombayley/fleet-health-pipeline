@@ -1,0 +1,24 @@
+# Checks on the dbt marts (analytics schema). Keys (unique / not_null) are tested in
+# dbt/models/marts/_marts.yml; these check the data makes sense as a whole.
+
+checks for device_lifetime:
+  # One row per mote: the lab had 54.
+  - row_count = 54
+
+checks for device_daily:
+  - invalid_count(pct_valid) = 0:
+      valid min: 0
+      valid max: 100
+
+  # Mote-days with no valid reading at all (413 of 1636 today, mostly dead motes).
+  - missing_percent(mean_temp):
+      warn: when > 30
+      fail: when > 50
+
+checks for quality_summary:
+  # Nothing lost between raw and marts: the counts add up to every loaded reading.
+  - reconciled_total = 0:
+      name: quality_summary counts add up to raw.readings
+      reconciled_total query: |
+        select (select sum(n_readings) from analytics.quality_summary)
+             - (select count(*) from raw.readings)
