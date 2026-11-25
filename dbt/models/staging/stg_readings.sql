@@ -1,6 +1,6 @@
 -- One row per sensor reading, as cleaned and flagged by Spark.
 -- These columns are the contract with to_postgres.py; keep them in sync.
-select
+SELECT
     reading_ts,
     moteid,
     temperature,
@@ -9,4 +9,4 @@ select
     voltage,
     is_valid,
     invalid_reason
-from {{ source('raw', 'readings') }}
+FROM {{ source('raw', 'readings') }}
