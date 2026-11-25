@@ -1,7 +1,10 @@
+/*
+View the count and reasons for the invali flags at the current setting
+*/
 SELECT
-    coalesce(invalid_reason, 'valid')                       as reason,
-    count(*)                                                as n_readings,
-    round(100.0 * count(*) / sum(count(*)) over (), 2)      as pct_of_total
+    coalesce(invalid_reason, 'valid')                  AS reason,
+    count(*)                                           AS n_readings,
+    round(100.0 * count(*) / sum(count(*)) OVER (), 2) AS pct_of_total
 FROM {{ ref('stg_readings') }}
-GROUP BY 1
-ORDER BY 2 desc
+GROUP BY reason
+ORDER BY n_readings DESC
