@@ -16,7 +16,7 @@ models:
     columns:
       - name: moteid
         data_tests: [unique, not_null]
-      - name: first_reading_ts
+      - name: first_reading_date
         data_tests: [not_null]
 
   - name: quality_summary
