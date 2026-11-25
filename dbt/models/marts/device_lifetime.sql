@@ -6,29 +6,21 @@ Quality failure: first day with pct_valid below min_pct_valid.
 Null fail columns mean the mote never failed.
 */
 WITH
-    readings AS (
-        SELECT
-            moteid,
-            min(reading_ts) AS first_reading_ts,
-            max(reading_ts) FILTER (WHERE is_valid) AS last_valid_reading_ts,
-            min(reading_ts) FILTER (
-                WHERE voltage < {{ var('min_voltage') }}
-            ) AS battery_fail_ts
-
-        FROM {{ ref('stg_readings') }}
-        GROUP BY moteid
-    ),
-    quality AS (
-        SELECT moteid, min(reading_date) AS quality_fail_date
-        FROM {{ ref('device_daily') }}
-        WHERE pct_valid < {{ var('min_pct_valid') }}
-        GROUP BY moteid
-    )
+fail_dates AS (
+    SELECT
+        moteid,
+        min(reading_date)
+            AS first_reading_date,
+        min(reading_date) FILTER (WHERE median_voltage_all < {{ var('min_voltage') }})
+            AS battery_fail_date,
+        min(reading_date) FILTER (WHERE pct_valid < {{ var('min_pct_valid') }})
+            AS quality_fail_date
+    FROM {{ ref('device_daily') }}
+    GROUP BY moteid
+)
 
 SELECT
-    r.*,
-    q.quality_fail_date,
-    round(extract(epoch from r.battery_fail_ts - r.first_reading_ts) / 86400, 2) as days_to_battery_fail,
-    q.quality_fail_date - r.first_reading_ts::date                               as days_to_quality_fail
-FROM readings r
-LEFT JOIN quality q USING (moteid)
+    *,
+    battery_fail_date - first_reading_date AS days_to_battery_fail,
+    quality_fail_date - first_reading_date AS days_to_quality_fail
+FROM fail_dates
