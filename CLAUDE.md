@@ -17,7 +17,7 @@ monitor ETL pipeline for iot devices
 **Use the project's tools. Prove it works by running them.**
 
 - Env/deps: `uv`. Never `pip install` directly; add deps with `uv add` (dev deps: `uv add --dev`). Commit `uv.lock`.
-- Format/lint: `uv run ruff format . && uv run ruff check --fix .`
+- Format/lint: `uv run ruff format . && uv run ruff check --fix .`; SQL: `uv run sqlfluff fix dbt/models dbt/analyses` (keywords UPPERCASE; config in `pyproject.toml`).
 - Types: `uv run mypy src`. All new functions have type hints.
 - Tests: `uv run pytest -q` (CI adds `--cov` and fails below 80% coverage).
 - Public functions have Google-style docstrings: args, returns, and shapes/dtypes for arrays and DataFrames. Ruff enforces this.
