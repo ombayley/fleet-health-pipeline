@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: stg_readings
+    columns:
+      - name: moteid
+        data_tests: [not_null]
+      - name: reading_ts
+        data_tests: [not_null]

@@ -1,0 +1,17 @@
+name: fleet_health
+version: "1.0.0"
+profile: fleet_health
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+
+models:
+  fleet_health:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+vars:
+  min_voltage: 2.0     # keep in sync with Config.voltage_range in config.py
+  min_pct_valid: 50
