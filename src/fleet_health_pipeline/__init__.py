@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from fleet-health-pipeline!")
+"""IoT sensor ETL pipeline: raw -> bronze -> silver (PySpark) -> Postgres -> dbt marts."""
