@@ -1,0 +1,4 @@
+# The image only needs the lockfile; everything else is bind-mounted at runtime.
+*
+!pyproject.toml
+!uv.lock
