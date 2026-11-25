@@ -1,0 +1,45 @@
+# Gate between the Spark load and dbt: did Spark do its job, and does this load look normal?
+# raw.readings deliberately keeps invalid readings (flagged, not deleted), so these checks test
+# the flags and the overall shape of the load, not "no bad values".
+# Ranges below must match Config in src/fleet_health_pipeline/config.py.
+# No freshness check: the data is from 2004, so it would always fail.
+checks for readings:
+  # Volume: a truncated or doubled load. The full file is ~2.3M rows.
+  - row_count:
+      warn: when not between 2200000 and 2400000
+      fail: when not between 2000000 and 2600000
+
+  # Schema: a renamed or dropped column would break dbt's stg_readings.
+  - schema:
+      fail:
+        when required column missing:
+          [reading_ts, moteid, temperature, humidity, light, voltage, is_valid, invalid_reason]
+
+  # Keys
+  - missing_count(reading_ts) = 0
+  - missing_count(moteid) = 0
+  - invalid_count(moteid) = 0:
+      valid min: 1
+      valid max: 54
+  - duplicate_count(moteid, reading_ts) = 0
+
+  # Flags are consistent: no out-of-range reading marked valid (would mean a to_silver.py bug).
+  - failed rows:
+      name: Out-of-range readings are flagged invalid
+      fail query: |
+        select *
+        from raw.readings
+        where is_valid
+          and (temperature not between -10 and 60
+               or humidity not between 0 and 100
+               or voltage not between 2.0 and 3.5)
+  - missing_count(invalid_reason) = 0:
+      name: Every invalid reading has a reason
+      filter: not is_valid
+
+  # Share of invalid readings: ~17.8% on the full dataset.
+  - pct_invalid:
+      pct_invalid query: |
+        select 100.0 * avg((not is_valid)::int) from raw.readings
+      warn: when > 20
+      fail: when > 30

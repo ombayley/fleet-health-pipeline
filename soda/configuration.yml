@@ -1,0 +1,19 @@
+# Credentials come from .env (loaded into the pipeline container by docker compose).
+data_source fleet:
+  type: postgres
+  host: ${POSTGRES_HOST}
+  port: ${POSTGRES_PORT}
+  username: ${POSTGRES_USER}
+  password: ${POSTGRES_PASSWORD}
+  database: ${POSTGRES_DB}
+  schema: raw
+
+# Same database, dbt's output schema. A Soda data source covers one schema.
+data_source fleet_analytics:
+  type: postgres
+  host: ${POSTGRES_HOST}
+  port: ${POSTGRES_PORT}
+  username: ${POSTGRES_USER}
+  password: ${POSTGRES_PASSWORD}
+  database: ${POSTGRES_DB}
+  schema: analytics
