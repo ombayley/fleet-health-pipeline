@@ -7,25 +7,29 @@ authors = [{ name = "ollybayley", email = "150044883+ombayley@users.noreply.gith
 # 3.12: newest version PySpark, dbt-core and soda-core all support.
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  "pyspark",
-  "kagglehub",
-  "dbt-postgres",
-  "soda-core-postgres",
-  "setuptools",  # soda-core 3.5 still imports distutils, removed from the stdlib in 3.12
+  "pyspark>=4.3.0",
+  "kagglehub>=1.0.3",
+  "dbt-postgres>=1.11.0",
+  "soda-core-postgres>=3.5.6",
+  "setuptools>=84.2.1",  # soda-core 3.5 still imports distutils, removed from the stdlib in 3.12
   "psycopg2-binary>=2.9.13",
-  "matplotlib>=3.11.2",
 ]
 
 [dependency-groups]
 dev = [
-    "ruff",
-    "mypy",
-    "pytest",
-    "pytest-cov",
-    "pre-commit",
-    "nbstripout",
-    "pandas-stubs",
+    "ruff>=0.17.6",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pre-commit>=4.7.0",
+    "nbstripout>=0.9.2",
+    "pandas-stubs>=3.1.0.261029",
     "sqlfluff>=4.5.0",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "sqlalchemy>=2.1.9",
+    "dotenv>=0.9.9",
 ]
 
 [build-system]
