@@ -1,4 +1,4 @@
-.PHONY: up down data smoke run dbt soda soda-marts test psql
+.PHONY: up down data smoke run dbt show soda soda-marts test psql
 
 EXEC = docker compose exec pipeline
 
@@ -21,6 +21,9 @@ run:  ## raw -> bronze -> silver -> Postgres
 
 dbt:  ## build + test the dbt models
 	$(EXEC) dbt build --project-dir dbt
+
+show:  ## preview a model or analysis: make show m=04_neighbour_drift [n=50]
+	$(EXEC) dbt show --project-dir dbt --select $(m) --limit $(or $(n),20)
 
 soda:  ## gate the load: checks on raw.readings (run before dbt)
 	$(EXEC) soda scan -d fleet -c soda/configuration.yml soda/checks/readings.yml || [ $$? -eq 1 ]  # exit 1 = warnings only: report, don't block
