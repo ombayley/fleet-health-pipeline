@@ -1,10 +1,9 @@
 /*
-Question: What does voltage look like in the hours before each device's first invalid reading?
+What does voltage look like in the hours before each device's first invalid reading?
 Approach: Take each mote's first invalid timestamp (stats_at_fail_ts), keep its readings in the
           hours_before_fail window before it, and average voltage per hour counted back from
           failure (0 = the last hour before failure). lag() gives the hour-on-hour change.
           Motes that never failed are excluded.
-Finding:  TODO
 */
 WITH
 before_fail AS (

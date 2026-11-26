@@ -1,10 +1,9 @@
 /*
-Question: What daily % of expected readings did each device actually send?
+What daily % of expected readings did each device actually send?
 Approach: generate_series builds every (mote, day) slot across the fleet's deployment window,
           left joined to device_daily so days with no readings show 0% instead of vanishing.
           Expected per day = seconds per day / reading_interval_seconds (motes sample every 31 s).
           The first and last days are partial, so they read low for every mote.
-Finding:  TODO
 */
 WITH
 fleet_window AS (
