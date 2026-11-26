@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: neighbour_drift
+    description: One row per mote; % of readings outside the fleet's hourly Tukey fences, and the first one.
+    columns:
+      - name: moteid
+        data_tests: [unique, not_null]
+      - name: n_readings
+        data_tests: [not_null]
+
+  - name: worst_devices
+    description: One row per mote; invalid %, dropouts and drift, each ranked (1 = worst) plus an overall rank.
+    columns:
+      - name: moteid
+        data_tests: [unique, not_null]
+      - name: overall_rank
+        data_tests: [not_null]
+
+  - name: device_uptime
+    description: One row per mote per day across the fleet window; % of expected readings received.
+    columns:
+      - name: moteid
+        data_tests: [not_null]
+      - name: reading_date
+        data_tests: [not_null]
+      - name: pct_expected
+        data_tests: [not_null]
+
+  - name: failure_vs_voltage
+    description: One row per failed mote per hour before its first invalid reading; mean voltage and change.
+    columns:
+      - name: moteid
+        data_tests: [not_null]
+      - name: hours_before_fail
+        data_tests: [not_null]
