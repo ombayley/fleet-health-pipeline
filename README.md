@@ -43,7 +43,7 @@ Then `make run`, `make dbt` and `make soda` run each stage. Run `make psql` to o
 | Path | What lives there |
 |---|---|
 | `src/fleet_health_pipeline/` | PySpark jobs: `to_bronze.py` → `to_silver.py` → `load_postgres`, plus `schema.py` and `config` |
-| `dbt/` | dbt project: `models/staging`, `models/marts`, `analyses/` (the SQL investigations) |
+| `dbt/` | dbt project: `models/staging`, `models/marts`, `models/insights` (the SQL investigations) |
 | `soda/` | Soda connection config and `checks/` |
 | `scripts/` | Dataset download and the Spark → Postgres smoke test |
 | `tests/` | pytest |
