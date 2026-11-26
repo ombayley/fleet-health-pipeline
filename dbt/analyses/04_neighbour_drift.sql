@@ -1,3 +1,0 @@
--- Question: Which motes drift from their neighbours, and who drifts first?
--- Approach: Compare each mote to the median of all motes at the same hour.
--- Finding:  TODO
