@@ -1,3 +1,0 @@
--- Question: What does voltage look like in the hours before each device's first invalid reading?
--- Approach: Window functions + LAG over readings per mote.
--- Finding:  TODO

@@ -1,3 +1,0 @@
--- Question: What daily % of expected readings did each device actually send?
--- Approach: CTE + generate_series for expected slots, left join actual readings.
--- Finding:  TODO
