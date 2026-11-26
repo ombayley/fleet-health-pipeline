@@ -540,54 +540,54 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "dbt-postgres" },
-    { name = "dotenv" },
     { name = "kagglehub" },
-    { name = "matplotlib" },
-    { name = "pandas" },
     { name = "psycopg2-binary" },
     { name = "pyspark" },
     { name = "setuptools" },
     { name = "soda-core-postgres" },
-    { name = "sqlalchemy" },
 ]
 
 [package.dev-dependencies]
 dev = [
+    { name = "dotenv" },
     { name = "ipykernel" },
+    { name = "matplotlib" },
     { name = "mypy" },
     { name = "nbstripout" },
+    { name = "pandas" },
     { name = "pandas-stubs" },
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
+    { name = "sqlalchemy" },
     { name = "sqlfluff" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "dbt-postgres", specifier = ">=1.11.0" },
-    { name = "dotenv", specifier = ">=0.9.9" },
     { name = "kagglehub", specifier = ">=1.0.3" },
-    { name = "matplotlib", specifier = ">=3.11.2" },
-    { name = "pandas", specifier = ">=3.1.1" },
     { name = "psycopg2-binary", specifier = ">=2.9.13" },
     { name = "pyspark", specifier = ">=4.3.0" },
     { name = "setuptools", specifier = ">=84.2.1" },
     { name = "soda-core-postgres", specifier = ">=3.5.6" },
-    { name = "sqlalchemy", specifier = ">=2.1.9" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "dotenv", specifier = ">=0.9.9" },
     { name = "ipykernel", specifier = ">=7.4.0" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "nbstripout", specifier = ">=0.9.2" },
+    { name = "pandas", specifier = ">=3.1.1" },
     { name = "pandas-stubs", specifier = ">=3.1.0.261029" },
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "ruff", specifier = ">=0.17.6" },
+    { name = "sqlalchemy", specifier = ">=2.1.9" },
     { name = "sqlfluff", specifier = ">=4.5.0" },
 ]
 
