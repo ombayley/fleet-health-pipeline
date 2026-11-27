@@ -34,9 +34,3 @@ models:
                   - temperature_out_of_range
                   - humidity_out_of_range
                   - voltage_out_of_range
-
-  - name: stats_at_fail
-    description: Each mote's readings at its first invalid reading.
-    columns:
-      - name: moteid
-        data_tests: [unique, not_null]
