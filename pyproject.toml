@@ -3,7 +3,7 @@ name = "fleet-health-pipeline"
 version = "0.1.0"
 description = "IoT sensor ETL pipeline: PySpark -> PostgreSQL -> dbt, checked by Soda"
 readme = "README.md"
-authors = [{ name = "ollybayley", email = "150044883+ombayley@users.noreply.github.com" }]
+authors = [{ name = "ollybayley" }]
 # 3.12: newest version PySpark, dbt-core and soda-core all support.
 requires-python = ">=3.12,<3.13"
 dependencies = [
