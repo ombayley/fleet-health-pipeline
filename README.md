@@ -85,6 +85,15 @@ From `notebooks/mote_lifetimes.ipynb` and `notebooks/mote_failures.ipynb`:
 - **Missing-value failures are network events, not mote failures.** They hit five motes within
   hours of each other on 3 Mar and again on 16 Mar, and those motes carry on afterwards.
 
+## Data source and credit
+
+The data was collected by Peter Bodik, Wei Hong, Carlos Guestrin, Sam Madden, Mark Paskin and
+Romain Thibaux at the Intel Berkeley Research Lab, and is published at
+[db.csail.mit.edu/labdata](http://db.csail.mit.edu/labdata/labdata.html). This repo downloads
+it from the Kaggle mirror linked above and does not redistribute it. The floor plan in
+`docs/lab.png` comes from the same page; `docs/mote_coords.csv` (pixel positions on that image)
+was made for this repo.
+
 ## Architecture
 
 ```
