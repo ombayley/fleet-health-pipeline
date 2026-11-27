@@ -1,8 +1,4 @@
-"""Explicit Spark schemas for each layer, so nothing relies on schema inference.
-
-TODO (see docs/tutorial.md, step 2):
-    - ``RAW_SCHEMA``: date, time, epoch, moteid, temperature, humidity, light, voltage.
-"""
+"""Explicit Spark schemas for each layer, so nothing relies on schema inference."""
 
 from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, StructType
 

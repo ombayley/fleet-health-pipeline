@@ -10,7 +10,6 @@ monitor ETL pipeline for iot devices
 - Data: `data/raw/` (immutable Intel Berkeley sensor file, never edit or read wholesale) → `data/lake/{bronze,silver}` parquet. Not committed.
 - Stack: PySpark (ingest → clean → load_postgres) → Postgres `raw` schema → dbt (`dbt/`, builds `analytics` schema) → Soda (`soda/`).
 - Everything runs in the `pipeline` Docker container; `make` targets exec into it. Python is pinned to 3.12 for PySpark/dbt/soda compatibility.
-- Plan and next steps: `docs/tutorial.md`.
 
 ## Python Tooling
 
